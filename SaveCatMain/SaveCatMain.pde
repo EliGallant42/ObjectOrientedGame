@@ -13,6 +13,7 @@ void setup() {
 
 
 void draw() {
+  //updates playerHP bar location with the player position
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
   background(255);
   
