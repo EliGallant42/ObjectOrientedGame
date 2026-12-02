@@ -1,14 +1,19 @@
 HP playerHP;
 Player player;
+Spells water;
 int playerHPCount = 100;
-boolean dragonBattle;
-boolean hydraBattle;
-boolean chihuahuaBattle;
+boolean doWater = false;
+boolean doIce = false;
+boolean doBone = false;
+boolean dragonBattle = true;
+boolean hydraBattle = false;
+boolean chihuahuaBattle = false;
 
 
 void setup() {
-  player = new Player();
   size(400, 400);
+   player = new Player();
+   water = new Spells();
 }
 
 
@@ -16,10 +21,16 @@ void draw() {
   //updates playerHP bar location with the player position
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
   background(255);
+  noFill();
+  stroke(#91959B);
+  square(120,20,50);
+  square(180,20,50);
+  square(240,20,50);
   
   
   player.display();
   playerHP.display();
+  
 }
 
 void keyPressed() {
@@ -32,4 +43,12 @@ void keyReleased() {
   if (key== 'd') {
     isWalking = false;
   }
+}
+
+void mousePressed(){
+  if(mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20){
+    doWater = true;
+  }
+  
+  
 }

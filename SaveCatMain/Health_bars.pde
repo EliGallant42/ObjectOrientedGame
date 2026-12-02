@@ -9,6 +9,7 @@ class HP{
   }
   
   void display(){ 
+    strokeWeight(1);
     stroke(255,100,100);
     noFill();
     rect(position.x-10, position.y-20, 103,7);
