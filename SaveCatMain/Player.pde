@@ -1,4 +1,5 @@
 boolean isWalking = false;
+boolean isAttacking = false;
 class Player {
   PImage playerStand;
   PImage playerAtk;
@@ -17,20 +18,28 @@ class Player {
   void display() {
     if (isWalking) {
       position.x += 4;
-
+    }
+    
+    if(isAttacking){
+      if (millis() - atkTime <=2500) {
+        image(playerAtk, position.x, position.y, 75, 75);
+      } else{
+      isAttacking = false;
+      }
+    }
+    if(!isAttacking){
+      if(isWalking){
       if (frameCount % 15 == 0) {
         playerFrame = (playerFrame + 1) % playerRun.length;
       }
       image(playerRun[playerFrame], position.x, position.y, 75, 75);
-    } else if (mousePressed) {
-      image(playerAtk, position.x, position.y, 75, 75);
-      
-    } else {
-      image(playerStand, position.x, position.y, 75, 75);
+      }else{
+        image(playerStand, position.x, position.y, 75, 75);
+      }
     }
 
-    if (position.x >= width+40) {
-      position.x =-80;
+      if (position.x >= width+40) {
+        position.x =-80;
+      }
     }
   }
-}
