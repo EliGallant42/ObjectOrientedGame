@@ -1,6 +1,7 @@
 HP playerHP;
 Player player;
 Spells water;
+Dragon dragon;
 int timePassed = 0;
 int playerHPCount = 100;
 boolean doWater = false;
@@ -13,8 +14,9 @@ boolean chihuahuaBattle = false;
 
 void setup() {
   size(400, 400);
-   player = new Player();
-   water = new Spells();
+  player = new Player();
+  water = new Spells();
+  dragon = new Dragon();
 }
 
 
@@ -24,22 +26,23 @@ void draw() {
   background(255);
   noFill();
   stroke(#91959B);
-  square(120,20,50);
-  square(180,20,50);
-  square(240,20,50);
-  
-  
+  square(120, 20, 50);
+  square(180, 20, 50);
+  square(240, 20, 50);
+
+
   player.display();
   playerHP.display();
-  
-  if(doWater == true){
+
+  if (doWater == true) {
     water.drawWater();
-  if(millis() - timePassed >= 2500){
-    doWater = false;
-    //timePassed=0;
-  }
+    if (millis() - timePassed >= 2500) {
+      doWater = false;
+      //timePassed=0;
+    }
   }
   
+  dragon.display();
 }
 
 void keyPressed() {
@@ -54,11 +57,9 @@ void keyReleased() {
   }
 }
 
-void mousePressed(){
-  if(mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20){
+void mousePressed() {
+  if (mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20) {
     doWater = true;
     timePassed = millis();
   }
-  
-  
 }
