@@ -21,7 +21,7 @@ class Player {
     }
     
     if(isAttacking){
-      if (millis() - atkTime <=2500) {
+      if (millis() - atkTime <=1000) {
         image(playerAtk, position.x, position.y, 75, 75);
       } else{
       isAttacking = false;
@@ -37,6 +37,7 @@ class Player {
         image(playerStand, position.x, position.y, 75, 75);
       }
     }
+  
 
       if (position.x >= width+40) {
         position.x =-80;

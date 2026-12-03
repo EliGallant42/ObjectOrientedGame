@@ -44,6 +44,7 @@ void draw() {
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
   background(255);
   noFill();
+  strokeWeight(1);
   stroke(#91959B);
   square(120, 20, 50);
   square(180, 20, 50);
@@ -52,10 +53,12 @@ void draw() {
 
   player.display();
   playerHP.display();
-
+  
+//water spell
   if (doWater == true) {
+    water.makeWater();
     water.drawWater();
-    if (millis() - waterTime >= 2500) {
+    if (millis() - waterTime >= 1000) {
       doWater = false;
     }
   }
@@ -63,7 +66,7 @@ void draw() {
   if (doBone == true) {
     bone.drawBone();
     bone.moveBone();
-    if (millis() - boneTime >= 2500) {
+    if (millis() - boneTime >= 1000) {
       doBone = false;
     }
   }
@@ -72,7 +75,7 @@ void draw() {
 
   if (doIce == true) {
     ice.drawIce();
-    if (millis() - iceTime >= 2500) {
+    if (millis() - iceTime >= 1000) {
       doIce = false;
     }
   }
@@ -91,12 +94,12 @@ void keyReleased() {
 }
 
 void mousePressed() {
-  if (mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20) {
 
   if (!isAttacking) {
     isAttacking = true;
     atkTime = millis();
   }
+  
   if (mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20 && doWater == false) {
     doWater = true;
     waterTime = millis();
@@ -104,6 +107,12 @@ void mousePressed() {
   if (mouseX <230 && mouseX > 180 && mouseY<70 && mouseY > 20 && doBone == false) {
     doBone = true;
     boneTime = millis();
+      bone.bonepos.x = player.position.x+10;
+    bone.bonepos.y = player.position.y;
+    bone.velocity.x = 9;
+    bone.velocity.y= -12;
+    bone.accel.x = 0;
+    bone.accel.y = 0.5;
   }
 
   if (mouseX < 290 && mouseX > 240 && mouseY< 70 && mouseY  > 20 && doIce == false) {

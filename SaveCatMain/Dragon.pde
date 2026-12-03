@@ -11,7 +11,7 @@ class Dragon{
   }
   
   void checkDist(){
-    float distance = dist(position.x,position.y,water.waterPos.x,water.waterPos.y);
+    float distance = dist(position.x,position.y,water.linepos.x,water.linepos.y);
     
     if(distance <50){
       temp = #D18A72;
