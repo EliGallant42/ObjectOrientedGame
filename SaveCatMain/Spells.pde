@@ -1,5 +1,6 @@
 //water, bone, ice spells here
 class Spells {
+  PVector waterPos = new PVector(random(300,width),random(10,50));
   ArrayList<PVector> water;
 
   Spells() {
@@ -7,7 +8,7 @@ class Spells {
 
     for ( int i= 0; i <15; i++) {
       
-      water.add(new PVector(random(300, width), random(10,50)));
+      water.add(new PVector(waterPos.x, waterPos.y));
     }
   }
 
