@@ -1,6 +1,7 @@
 HP playerHP;
 Player player;
 Spells water;
+int timePassed = 0;
 int playerHPCount = 100;
 boolean doWater = false;
 boolean doIce = false;
@@ -31,6 +32,14 @@ void draw() {
   player.display();
   playerHP.display();
   
+  if(doWater == true){
+    water.drawWater();
+  if(millis() - timePassed >= 2500){
+    doWater = false;
+    //timePassed=0;
+  }
+  }
+  
 }
 
 void keyPressed() {
@@ -48,6 +57,7 @@ void keyReleased() {
 void mousePressed(){
   if(mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20){
     doWater = true;
+    timePassed = millis();
   }
   
   
