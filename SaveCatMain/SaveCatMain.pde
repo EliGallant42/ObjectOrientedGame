@@ -72,6 +72,7 @@ void draw() {
   }
   
   dragon.display();
+  dragon.checkWater();
 
   if (doIce == true) {
     ice.drawIce();
