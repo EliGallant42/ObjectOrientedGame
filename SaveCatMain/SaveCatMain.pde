@@ -88,6 +88,8 @@ void draw() {
   
   dragon.display();
   dragon.checkWater();
+  dragon.checkIce();
+  dragon.checkBone();
   
 
   if (doIce == true) {

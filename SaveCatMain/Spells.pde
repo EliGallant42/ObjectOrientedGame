@@ -6,6 +6,7 @@ class Spells {
   PVector accel = new PVector(0, 0.5);
   float angle = 0;
   PVector linepos;
+  PVector endOfIce = new PVector(350,350);
 
   Spells() {
     water = new ArrayList<PVector>();
@@ -73,7 +74,8 @@ class Spells {
   }
 
   void drawIce() {
+    
     fill(#AFE7F5);
-    quad(100, 310, 350, 290, 350, 340, 100, 320);
+    quad(100, 310, endOfIce.x, 290, endOfIce.y, 340, 100, 320);
   }
 }

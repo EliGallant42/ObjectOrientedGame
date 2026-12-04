@@ -18,15 +18,27 @@ class Dragon {
 
       if (distance <50) {
         temp = #D18A72;
-      } else if(doWater == false){
+      } else if (doWater == false) {
         temp =#74D174;
       }
     }
   }
-  
-  void checkBone(){
+
+  void checkBone() {
+    float distance = dist(position.x, position.y, bone.bonepos.x, bone.bonepos.y);
+
+    if (distance <50) {
+      temp = #D18A72;
+    } else if (doBone == false) {
+      temp =#74D174;
+    }
   }
-  
-  void checkIce(){
+
+  void checkIce() {
+    if (doIce == true) {
+      temp = #D18A72;
+    } else if (doIce == false) {
+      temp =#74D174;
+    }
   }
 }
