@@ -54,7 +54,7 @@ class Spells {
     fill(#F0EEDC);
     if (doBone == true) {
 
-      if (millis() - boneTime >1500) {
+      if (boneTime >timeLength) {
         doBone = false;
       }
 

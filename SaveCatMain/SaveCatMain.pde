@@ -1,3 +1,5 @@
+//"image".pixels source: you in class!
+
 HP playerHP;
 HP dragonHP;
 HP hydraHP;
@@ -10,6 +12,8 @@ Dragon dragon;
 int timePassed = 0;
 Spells bone;
 Spells ice;
+
+int timeLength = 65;
 
 int waterTime = 0;
 int boneTime = 0;
@@ -40,6 +44,9 @@ void setup() {
 
 
 void draw() {
+  println("water Time:" + waterTime);
+  println("bone time:" + boneTime);
+  
   //updates playerHP bar location with the player position
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
   background(255);
@@ -58,26 +65,38 @@ void draw() {
   if (doWater == true) {
     water.makeWater();
     water.drawWater();
-    if (millis() - waterTime >= 1000) {
+    
+    waterTime ++;
+    
+    if (waterTime >= timeLength) {
       doWater = false;
+      waterTime =0;
     }
   }
 
   if (doBone == true) {
     bone.drawBone();
     bone.moveBone();
-    if (millis() - boneTime >= 1000) {
+    
+    boneTime ++;
+    
+    if (boneTime >= timeLength) {
       doBone = false;
+      boneTime = 0;
     }
   }
   
   dragon.display();
   dragon.checkWater();
+  
 
   if (doIce == true) {
     ice.drawIce();
-    if (millis() - iceTime >= 1000) {
+    iceTime ++;
+    
+    if (iceTime >= timeLength) {
       doIce = false;
+      iceTime = 0;
     }
   }
 }
@@ -98,16 +117,14 @@ void mousePressed() {
 
   if (!isAttacking) {
     isAttacking = true;
-    atkTime = millis();
   }
   
   if (mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20 && doWater == false) {
     doWater = true;
-    waterTime = millis();
+    
   }
   if (mouseX <230 && mouseX > 180 && mouseY<70 && mouseY > 20 && doBone == false) {
     doBone = true;
-    boneTime = millis();
       bone.bonepos.x = player.position.x+10;
     bone.bonepos.y = player.position.y;
     bone.velocity.x = 9;
@@ -118,6 +135,5 @@ void mousePressed() {
 
   if (mouseX < 290 && mouseX > 240 && mouseY< 70 && mouseY  > 20 && doIce == false) {
     doIce = true;
-    iceTime = millis();
   }
 }

@@ -19,28 +19,31 @@ class Player {
     if (isWalking) {
       position.x += 4;
     }
-    
-    if(isAttacking){
-      if (millis() - atkTime <=1000) {
+
+    if (isAttacking) {
+      atkTime++;
+      if (atkTime<=timeLength) {
         image(playerAtk, position.x, position.y, 75, 75);
-      } else{
-      isAttacking = false;
+      } else {
+        isAttacking = false;
+        atkTime = 0;
       }
     }
-    if(!isAttacking){
-      if(isWalking){
-      if (frameCount % 15 == 0) {
-        playerFrame = (playerFrame + 1) % playerRun.length;
-      }
-      image(playerRun[playerFrame], position.x, position.y, 75, 75);
-      }else{
+
+    if (!isAttacking) {
+      if (isWalking) {
+        if (frameCount % 15 == 0) {
+          playerFrame = (playerFrame + 1) % playerRun.length;
+        }
+        image(playerRun[playerFrame], position.x, position.y, 75, 75);
+      } else {
         image(playerStand, position.x, position.y, 75, 75);
       }
     }
-  
 
-      if (position.x >= width+40) {
-        position.x =-80;
-      }
+
+    if (position.x >= width+40) {
+      position.x =-80;
     }
   }
+}
