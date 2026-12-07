@@ -23,7 +23,7 @@ int atkTime = 0;
 int playerHPCount = 100;
 int dragonHPCount = 100;
 int hydraHPCount = 100;
-int chihuahuaHPCount = 100; 
+int chihuahuaHPCount = 100;
 
 boolean doWater = false;
 boolean doIce = false;
@@ -31,6 +31,7 @@ boolean doBone = false;
 boolean dragonBattle = true;
 boolean hydraBattle = false;
 boolean chihuahuaBattle = false;
+boolean doDamage = false;
 
 
 void setup() {
@@ -44,11 +45,10 @@ void setup() {
 
 
 void draw() {
-  println("water Time:" + waterTime);
-  println("bone time:" + boneTime);
-  
+
   //updates playerHP bar location with the player position
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
+  dragonHP = new HP(dragon.position.x-50, dragon.position.y, dragonHPCount);
   background(255);
   noFill();
   strokeWeight(1);
@@ -57,48 +57,136 @@ void draw() {
   square(180, 20, 50);
   square(240, 20, 50);
 
-
+  //player stuff
   player.display();
   playerHP.display();
-  
-//water spell
-  if (doWater == true) {
-    water.makeWater();
-    water.drawWater();
-    
-    waterTime ++;
-    
-    if (waterTime >= timeLength) {
-      doWater = false;
-      waterTime =0;
-    }
-  }
 
-  if (doBone == true) {
-    bone.drawBone();
-    bone.moveBone();
-    
-    boneTime ++;
-    
-    if (boneTime >= timeLength) {
-      doBone = false;
-      boneTime = 0;
-    }
-  }
-  
+  //dragon stuff
+  if(dragonBattle){ 
   dragon.display();
   dragon.checkWater();
   dragon.checkIce();
   dragon.checkBone();
+   dragonHP.display();
+  }
   
+  dragon.killDragon();
 
-  if (doIce == true) {
+  //water spell
+  if (doWater == true) {
+    water.makeWater();
+    water.drawWater();
+
+    waterTime ++;
+
+    if (waterTime >= timeLength) {
+      doWater = false;
+      waterTime =0;
+      if (dragonBattle) {
+        water.easy();
+        if (doDamage) {
+          dragonHPCount = dragonHPCount - 40;
+          doDamage = false;
+        } else {
+          println("no damage done");
+        }
+      }
+      if (hydraBattle) {
+        water.hard();
+        if (doDamage) {
+          hydraHPCount = hydraHPCount - 40;
+          doDamage = false;
+        } else {
+          println("no damage done");
+        }
+      }
+      if (chihuahuaBattle) {
+        water.impossible();
+        if (doDamage) {
+          chihuahuaHPCount = chihuahuaHPCount - 40;
+          doDamage = false;
+        } else {
+          println("no damage done");
+        }
+      }
+    }
+  }
+
+  //bone spell
+  if (doBone) {
+    bone.drawBone();
+    bone.moveBone();
+
+    boneTime ++;
+
+    if (boneTime >= timeLength) {
+      doBone = false;
+      boneTime = 0;
+
+      if (dragonBattle) {
+        bone.impossible();
+      }
+      if (doDamage) {
+        dragonHPCount = dragonHPCount - 1;
+        doDamage = false;
+      } else {
+        println("no damage done");
+      }
+      if (hydraBattle) {
+        bone.impossible();
+        if (doDamage) {
+          hydraHPCount = hydraHPCount - 40;
+          doDamage = false;
+        } else {
+          println("no damage done");
+        }
+      }
+      if (chihuahuaBattle) {
+        // make chihuahua run off screen
+      }
+    }
+  }
+
+
+
+
+  //ice spell
+  if (doIce) {
     ice.drawIce();
     iceTime ++;
-    
+
     if (iceTime >= timeLength) {
       doIce = false;
       iceTime = 0;
+      ice.hard();
+      //subtract the amount of damage
+      if (dragonBattle) {
+        ice.hard();
+        if (doDamage) {
+          dragonHPCount = dragonHPCount - 40;
+          doDamage = false;
+        } else {
+          println("no damage done");
+        }
+      }
+      if (hydraBattle) {
+        ice.easy();
+        if(doDamage){
+        hydraHPCount = hydraHPCount - 40;
+        doDamage = false; 
+        }else{
+          println("no damage done");
+        }
+      }
+       if (chihuahuaBattle) {
+        ice.impossible();
+        if(doDamage){
+        chihuahuaHPCount = chihuahuaHPCount - 40;
+        doDamage = false; 
+        }else{
+          println("no damage done");
+        }
+      }
     }
   }
 }
@@ -120,14 +208,13 @@ void mousePressed() {
   if (!isAttacking) {
     isAttacking = true;
   }
-  
-  if (mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20 && doWater == false) {
+
+  if (mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20 && doWater == false && doIce == false && doBone == false) {
     doWater = true;
-    
   }
-  if (mouseX <230 && mouseX > 180 && mouseY<70 && mouseY > 20 && doBone == false) {
+  if (mouseX <230 && mouseX > 180 && mouseY<70 && mouseY > 20 && doBone == false && doWater == false && doIce == false) {
     doBone = true;
-      bone.bonepos.x = player.position.x+10;
+    bone.bonepos.x = player.position.x+10;
     bone.bonepos.y = player.position.y;
     bone.velocity.x = 9;
     bone.velocity.y= -12;
@@ -135,7 +222,7 @@ void mousePressed() {
     bone.accel.y = 0.5;
   }
 
-  if (mouseX < 290 && mouseX > 240 && mouseY< 70 && mouseY  > 20 && doIce == false) {
+  if (mouseX < 290 && mouseX > 240 && mouseY< 70 && mouseY  > 20 && doIce == false && doBone == false && doWater == false) {
     doIce = true;
   }
 }

@@ -1,5 +1,10 @@
 //water, bone, ice spells here
 class Spells {
+  int easyRandom = 80;
+  int hardRandom = 20;
+  int impossibleRandom = 1;
+  
+  
   ArrayList<PVector> water;
   PVector bonepos = new PVector(player.position.x+10, player.position.y);
   PVector velocity = new PVector(9, -12);
@@ -52,6 +57,7 @@ class Spells {
   }
 
   void drawBone() {
+    noStroke();
     fill(#F0EEDC);
     if (doBone == true) {
 
@@ -76,6 +82,26 @@ class Spells {
   void drawIce() {
     
     fill(#AFE7F5);
-    quad(100, 310, endOfIce.x, 290, endOfIce.y, 340, 100, 320);
+    quad(100, 310-25, endOfIce.x, 290-25, endOfIce.y, 340-25, 100, 320-25);
+  }
+  
+  //difficulty
+  
+  void easy(){ 
+    if(random(100) < easyRandom){ 
+      doDamage = true;
+    }
+  }
+  
+  void hard(){ 
+    if(random(100) < hardRandom){ 
+      doDamage = true;
+    }
+  }
+  
+  void impossible(){ 
+    if(random(100) < impossibleRandom){ 
+      doDamage = true;
+    }
   }
 }

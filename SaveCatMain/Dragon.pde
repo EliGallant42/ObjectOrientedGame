@@ -11,34 +11,44 @@ class Dragon {
   }
 
   void checkWater() {
+    temp =#74D174;
     for (int i =0; i<water.water.size(); i++) {
       PVector droplet = water.water.get(i);
       float distance = dist(position.x, position.y, droplet.x, droplet.y);
 
 
-      if (distance <50) {
+      if (distance <50 && doWater == true && doIce == false && doBone == false) {
         temp = #D18A72;
-      } else if (doWater == false) {
+      } else if (doIce == false && doBone == false && doWater == false){
         temp =#74D174;
       }
     }
   }
 
+
   void checkBone() {
     float distance = dist(position.x, position.y, bone.bonepos.x, bone.bonepos.y);
 
-    if (distance <50) {
+    if (distance <120 && doIce == false && doWater == false) {
       temp = #D18A72;
-    } else if (doBone == false) {
+    } else if (doIce == false && doBone == false && doWater == false){
       temp =#74D174;
     }
   }
 
   void checkIce() {
-    if (doIce == true) {
+    if (doIce == true && doBone == false && doWater == false) {
       temp = #D18A72;
-    } else if (doIce == false) {
+    } else if (doIce == false && doBone == false && doWater == false){
       temp =#74D174;
+    }
+  }
+  
+  void killDragon(){ 
+    if(dragonHPCount <= 0){ 
+      // do dragon dying animation 
+      dragonBattle = false; 
+      println("maybe Armand is up ahead!"); 
     }
   }
 }

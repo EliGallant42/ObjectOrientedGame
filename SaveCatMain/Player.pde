@@ -6,7 +6,7 @@ class Player {
   PImage[] playerRun = new PImage[2];
   int playerFrame = 0;
 
-  PVector position = new PVector(30, 300);
+  PVector position = new PVector(30, 275);
 
   Player() {
     playerStand = loadImage("Player-stand.png");
@@ -44,6 +44,12 @@ class Player {
 
     if (position.x >= width+40) {
       position.x =-80;
+    }
+  }
+  
+  void dragonDefeated(){ 
+    if(dragonBattle == false && position.x >= width + 30){ 
+      hydraBattle = true;
     }
   }
 }
