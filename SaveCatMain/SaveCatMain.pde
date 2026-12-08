@@ -8,11 +8,13 @@ HP chihuahuaHP;
 Player player;
 
 Spells water;
-Dragon dragon;
-int timePassed = 0;
 Spells bone;
 Spells ice;
 
+Dragon dragon;
+Hydra hydra;
+
+int timePassed = 0;
 int timeLength = 65;
 
 int waterTime = 0;
@@ -28,8 +30,8 @@ int chihuahuaHPCount = 100;
 boolean doWater = false;
 boolean doIce = false;
 boolean doBone = false;
-boolean dragonBattle = true;
-boolean hydraBattle = false;
+boolean dragonBattle = false;
+boolean hydraBattle = true;
 boolean chihuahuaBattle = false;
 boolean doDamage = false;
 
@@ -41,6 +43,7 @@ void setup() {
   dragon = new Dragon();
   bone = new Spells();
   ice = new Spells();
+  hydra = new Hydra(); 
 }
 
 
@@ -49,6 +52,7 @@ void draw() {
   //updates playerHP bar location with the player position
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
   dragonHP = new HP(dragon.position.x-50, dragon.position.y, dragonHPCount);
+  hydraHP = new HP(hydra.position.x,hydra.position.y,hydraHPCount);
   background(255);
   noFill();
   strokeWeight(1);
@@ -68,6 +72,11 @@ void draw() {
   dragon.checkIce();
   dragon.checkBone();
    dragonHP.display();
+  }
+  
+  if(hydraBattle){ 
+    hydra.display();
+    hydraHP.display();
   }
   
   dragon.killDragon();
