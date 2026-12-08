@@ -1,5 +1,10 @@
 //"image".pixels source: you in class!
 
+boolean gameOver = false; 
+boolean win;
+boolean lose; 
+boolean beginGame = false ;
+
 HP playerHP;
 HP dragonHP;
 HP hydraHP;
@@ -13,6 +18,7 @@ Spells ice;
 
 Dragon dragon;
 Hydra hydra;
+Chihuahua chihuahua;
 
 int timePassed = 0;
 int timeLength = 65;
@@ -31,8 +37,8 @@ boolean doWater = false;
 boolean doIce = false;
 boolean doBone = false;
 boolean dragonBattle = false;
-boolean hydraBattle = true;
-boolean chihuahuaBattle = false;
+boolean hydraBattle = false;
+boolean chihuahuaBattle = true;
 boolean doDamage = false;
 
 
@@ -43,7 +49,8 @@ void setup() {
   dragon = new Dragon();
   bone = new Spells();
   ice = new Spells();
-  hydra = new Hydra(); 
+  hydra = new Hydra();
+  chihuahua = new Chihuahua();
 }
 
 
@@ -52,7 +59,8 @@ void draw() {
   //updates playerHP bar location with the player position
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
   dragonHP = new HP(dragon.position.x-50, dragon.position.y, dragonHPCount);
-  hydraHP = new HP(hydra.position.x,hydra.position.y,hydraHPCount);
+  hydraHP = new HP(hydra.position.x, hydra.position.y, hydraHPCount);
+  chihuahuaHP = new HP(chihuahua.position.x - 50, chihuahua.position.y- 10, chihuahuaHPCount);
   background(255);
   noFill();
   strokeWeight(1);
@@ -64,22 +72,36 @@ void draw() {
   //player stuff
   player.display();
   playerHP.display();
+  player.enemyDefeated();
 
   //dragon stuff
-  if(dragonBattle){ 
-  dragon.display();
-  dragon.checkWater();
-  dragon.checkIce();
-  dragon.checkBone();
-   dragonHP.display();
+  if (dragonBattle) {
+    dragon.display();
+    dragon.checkWater();
+    dragon.checkIce();
+    dragon.checkBone();
+    dragonHP.display();
+    dragon.kill();
   }
-  
-  if(hydraBattle){ 
+  //hydra stuff
+  if (hydraBattle) {
     hydra.display();
+    hydra.checkWater();
+    hydra.checkIce();
+    hydra.checkBone();
     hydraHP.display();
+    hydra.kill();
   }
   
-  dragon.killDragon();
+  //chihuahua stuff
+  if(chihuahuaBattle){ 
+    chihuahua.display();
+    chihuahuaHP.display(); 
+    chihuahua.checkWater(); 
+    chihuahua.checkIce();
+  }
+
+
 
   //water spell
   if (doWater == true) {
@@ -144,16 +166,16 @@ void draw() {
       if (hydraBattle) {
         bone.impossible();
         if (doDamage) {
-          hydraHPCount = hydraHPCount - 40;
+          hydraHPCount = hydraHPCount - 1;
           doDamage = false;
         } else {
           println("no damage done");
         }
       }
-      if (chihuahuaBattle) {
-        // make chihuahua run off screen
-      }
     }
+     if (chihuahuaBattle) {
+        chihuahua.run();
+      }
   }
 
 
@@ -180,19 +202,19 @@ void draw() {
       }
       if (hydraBattle) {
         ice.easy();
-        if(doDamage){
-        hydraHPCount = hydraHPCount - 40;
-        doDamage = false; 
-        }else{
+        if (doDamage) {
+          hydraHPCount = hydraHPCount - 40;
+          doDamage = false;
+        } else {
           println("no damage done");
         }
       }
-       if (chihuahuaBattle) {
+      if (chihuahuaBattle) {
         ice.impossible();
-        if(doDamage){
-        chihuahuaHPCount = chihuahuaHPCount - 40;
-        doDamage = false; 
-        }else{
+        if (doDamage) {
+          chihuahuaHPCount = chihuahuaHPCount - 40;
+          doDamage = false;
+        } else {
           println("no damage done");
         }
       }

@@ -47,9 +47,13 @@ class Player {
     }
   }
   
-  void dragonDefeated(){ 
-    if(dragonBattle == false && position.x >= width + 30){ 
+  void enemyDefeated(){ 
+    if(dragonBattle == false && position.x >= width + 30 && hydraHPCount > 0){ 
       hydraBattle = true;
+    } else if (hydraHPCount < 0){ 
+      chihuahuaBattle = true;
     }
   }
+  
+  
 }

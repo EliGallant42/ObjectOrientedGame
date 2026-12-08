@@ -44,7 +44,7 @@ class Dragon {
     }
   }
   
-  void killDragon(){ 
+  void kill(){ 
     if(dragonHPCount <= 0){ 
       // do dragon dying animation 
       dragonBattle = false; 
