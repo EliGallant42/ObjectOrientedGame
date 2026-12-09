@@ -25,6 +25,7 @@ Cat armand;
 int timePassed = 0;
 int timeLength = 65;
 int enemyTimeLength = 100;
+int enemyDmgAmt = 20;
 
 int waterTime = 0;
 int boneTime = 0;
@@ -68,9 +69,6 @@ void setup() {
 
 void draw() {
 
-  println("x" + chihuahua.position.x);
-  println("y" + chihuahua.position.y);
-
   //updates playerHP bar location with the player position
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
   dragonHP = new HP(dragon.position.x-50, dragon.position.y, dragonHPCount);
@@ -107,25 +105,25 @@ void draw() {
 
       if (enemyAtkTime>=enemyTimeLength) {
 
-      
-      if (doDamage) {
-        playerHPCount = playerHPCount - 30;
-        takingDamage = true;
-        doDamage = false;
-        dragonAtk = false;
-        doEnemyAtk = false;
-        enemyAtkTime = 0;
-        
-        fireball.firePos.x =dragon.position.x;
-        fireball.firePos.y = dragon.position.y;
-        fireball.velocity.x = -6; 
-        fireball.velocity.y = -4;
-        fireball.gravity.x = 0; 
-        fireball.gravity.y = 0.2;
-      } else {
-        println("no damage done to player");
-        dragonAtk = false;
-      }
+
+        if (doDamage) {
+          playerHPCount = playerHPCount - enemyDmgAmt;
+          doDamage = false;
+          dragonAtk = false;
+          doEnemyAtk = false;
+          enemyAtkTime = 0;
+          takingDamage = true;
+
+          fireball.firePos.x =dragon.position.x;
+          fireball.firePos.y = dragon.position.y;
+          fireball.velocity.x = -6;
+          fireball.velocity.y = -4;
+          fireball.gravity.x = 0;
+          fireball.gravity.y = 0.2;
+        } else {
+          println("no damage done to player");
+          dragonAtk = false;
+        }
       }
     }
   }
@@ -180,8 +178,10 @@ void draw() {
         if (doDamage) {
           hydraHPCount = hydraHPCount - 40;
           doDamage = false;
+          doEnemyAtk = true;
         } else {
           println("no damage done");
+          doEnemyAtk = true;
         }
       }
       if (chihuahuaBattle) {
@@ -189,8 +189,10 @@ void draw() {
         if (doDamage) {
           chihuahuaHPCount = chihuahuaHPCount - 40;
           doDamage = false;
+          doEnemyAtk = true;
         } else {
           println("no damage done");
+          doEnemyAtk = true;
         }
       }
     }
@@ -213,16 +215,20 @@ void draw() {
       if (doDamage) {
         dragonHPCount = dragonHPCount - 1;
         doDamage = false;
+        doEnemyAtk = true;
       } else {
         println("no damage done");
+        doEnemyAtk = true;
       }
       if (hydraBattle) {
         bone.impossible();
         if (doDamage) {
           hydraHPCount = hydraHPCount - 1;
           doDamage = false;
+          doEnemyAtk = true;
         } else {
           println("no damage done");
+          doEnemyAtk = true;
         }
       }
     }
@@ -238,34 +244,48 @@ void draw() {
   if (doIce) {
     ice.drawIce();
     iceTime ++;
-    if (dragonBattle) {
-      ice.hard();
-      if (doDamage) {
-        dragonHPCount = dragonHPCount - 40;
-        doDamage = false;
-      } else {
-        println("no damage done");
+    if (iceTime>timeLength) {
+      doIce = false;
+      iceTime = 0;
+
+      if (dragonBattle) {
+        ice.hard();
+        if (doDamage) {
+          dragonHPCount = dragonHPCount - 40;
+          doDamage = false;
+          doEnemyAtk = true;
+        } else {
+          println("no damage done");
+          doEnemyAtk = true;
+        }
       }
-    }
-    if (hydraBattle) {
-      ice.easy();
-      if (doDamage) {
-        hydraHPCount = hydraHPCount - 40;
-        doDamage = false;
-      } else {
-        println("no damage done");
+
+      if (hydraBattle) {
+        ice.easy();
+        if (doDamage) {
+          hydraHPCount = hydraHPCount - 40;
+          doDamage = false;
+          doEnemyAtk = true;
+        } else {
+          println("no damage done");
+          doEnemyAtk = true;
+        }
       }
-    }
-    if (chihuahuaBattle) {
-      ice.impossible();
-      if (doDamage) {
-        chihuahuaHPCount = chihuahuaHPCount - 40;
-        doDamage = false;
-      } else {
-        println("no damage done");
+      if (chihuahuaBattle) {
+        ice.impossible();
+        if (doDamage) {
+          chihuahuaHPCount = chihuahuaHPCount - 40;
+          doDamage = false;
+          doEnemyAtk = true;
+        } else {
+          println("no damage done");
+          doEnemyAtk = true;
+        }
       }
     }
   }
+
+
 
   if (gameOver) {
     fill(0, 60);

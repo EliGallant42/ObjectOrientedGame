@@ -44,6 +44,7 @@ class Player {
         dmgTime++;
         if(dmgTime>=timeLength){ 
           takingDamage = false; 
+          dmgTime = 0;
         }
       }else{
         image(playerStand, position.x, position.y, 75, 75);
