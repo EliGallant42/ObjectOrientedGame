@@ -17,6 +17,7 @@ Spells bone;
 Spells ice;
 EnemyAttacks fireball;
 EnemyAttacks waterRay;
+EnemyAttacks cuteness;
 
 Dragon dragon;
 Hydra hydra;
@@ -44,8 +45,8 @@ boolean doWater = false;
 boolean doIce = false;
 boolean doBone = false;
 boolean dragonBattle = false;
-boolean hydraBattle = true;
-boolean chihuahuaBattle = false;
+boolean hydraBattle = false;
+boolean chihuahuaBattle = true;
 boolean doDamage = false;
 
 boolean dragonAtk = false;
@@ -63,6 +64,7 @@ void setup() {
   ice = new Spells();
   fireball = new EnemyAttacks(#FA7E1E);
   waterRay = new EnemyAttacks(#1EB6FA);
+  cuteness = new EnemyAttacks(#FF62EA);
   hydra = new Hydra();
   chihuahua = new Chihuahua();
   armand = new Cat();
@@ -137,13 +139,14 @@ void draw() {
     hydra.checkBone();
     hydraHP.display();
     hydra.kill();
-    
-     if (doEnemyAtk) {
-      waterRay.displayRay(); 
+
+    if (doEnemyAtk) {
+      waterRay.displayRay();
       waterRay.fiftyfifty();
       hydraAtk = true;
       enemyAtkTime ++;
-takingDamage = true;
+      takingDamage = true;
+
       if (enemyAtkTime>=enemyTimeLength) {
 
 
@@ -153,7 +156,6 @@ takingDamage = true;
           hydraAtk = false;
           doEnemyAtk = false;
           enemyAtkTime = 0;
-
         } else {
           println("no damage done to player");
           hydraAtk = false;
@@ -168,6 +170,34 @@ takingDamage = true;
     chihuahuaHP.display();
     chihuahua.checkWater();
     chihuahua.checkIce();
+
+    if (doEnemyAtk) {
+      cuteness.displayHeart();
+      cuteness.moveHeart(); 
+      cuteness.fiftyfifty();
+      chihuahuaAtk = true;
+      enemyAtkTime ++;
+      if (enemyAtkTime>=70) {
+
+
+        if (doDamage) {
+          playerHPCount = playerHPCount - enemyDmgAmt;
+          doDamage = false;
+          takingDamage = true;
+        } else {
+          println("no damage done to player");
+        }
+        chihuahuaAtk = false;
+        doEnemyAtk = false;
+        enemyAtkTime = 0;
+        chihuahuaAtk = false;
+        cuteness.heartPos.x = 350;
+        cuteness.heartPos.y = 325;
+        cuteness.speed = -4;
+        cuteness.amp = 0.8;
+        cuteness.freq = 0.02;
+      }
+    }
   }
 
   if (chihuahua.position.x >440) {
