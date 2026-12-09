@@ -1,5 +1,6 @@
 boolean isWalking = false;
 boolean isAttacking = false;
+boolean takingDamage = false;
 class Player {
   PImage playerStand;
   PImage playerAtk;
@@ -52,6 +53,13 @@ class Player {
       hydraBattle = true;
     } else if (hydraHPCount < 0 && position.x >= width + 30 && hydraHPCount > 0){ 
       chihuahuaBattle = true;
+    }
+  }
+  
+  void die(){
+    if(playerHP.position.x <= 0){
+      gameOver = true; 
+      lose = true; 
     }
   }
   

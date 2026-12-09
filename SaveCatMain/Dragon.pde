@@ -9,6 +9,10 @@ class Dragon {
     noStroke();
     fill(temp);
     ellipse(position.x, position.y, 80, 250);
+    if(dragonAtk){ 
+      //switch to other sprite skin
+      enemyAtkTime ++; 
+    }
   }
 
   void checkWater() {
@@ -52,4 +56,6 @@ class Dragon {
       println("maybe Armand is up ahead!"); 
     }
   }
+  
+  
 }

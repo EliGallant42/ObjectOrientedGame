@@ -3,6 +3,7 @@ class EnemyAttacks{
   PVector velocity = new PVector(-6,-4); 
   PVector gravity = new PVector(0,0.2);
   color colour;
+  int random = 100;
   
   EnemyAttacks(color tempC){ 
     colour = tempC;
@@ -18,6 +19,10 @@ class EnemyAttacks{
     velocity.add(gravity);
   }
  
- 
+  void fiftyfifty(){ 
+    if(random(100) < random){ 
+      doDamage = true;
+    }
+  }
  
 }
