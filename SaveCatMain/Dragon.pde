@@ -1,6 +1,7 @@
 class Dragon {
   color temp = #74D174;
   PVector position = new PVector(350, 250);
+  
   Dragon() {
   }
 

@@ -36,9 +36,9 @@ class Chihuahua {
 
   void run() {
     
-      position.x += 1;
+      position.x += 3;
       //running animation
-      if (position.x > width +30) {
+      if (position.x > width +50) {
       }
     }
   }

@@ -15,10 +15,12 @@ Player player;
 Spells water;
 Spells bone;
 Spells ice;
+EnemyAttacks fireball; 
 
 Dragon dragon;
 Hydra hydra;
 Chihuahua chihuahua;
+Cat armand;
 
 int timePassed = 0;
 int timeLength = 65;
@@ -27,6 +29,7 @@ int waterTime = 0;
 int boneTime = 0;
 int iceTime = 0;
 int atkTime = 0;
+int enemyAtkTime = 0;
 
 int playerHPCount = 100;
 int dragonHPCount = 100;
@@ -36,10 +39,15 @@ int chihuahuaHPCount = 100;
 boolean doWater = false;
 boolean doIce = false;
 boolean doBone = false;
-boolean dragonBattle = false;
+boolean dragonBattle = true;
 boolean hydraBattle = false;
-boolean chihuahuaBattle = true;
+boolean chihuahuaBattle = false;
 boolean doDamage = false;
+
+boolean dragonAtk = false; 
+boolean hydraAtk = false; 
+boolean chihuahuaAtk = false; 
+boolean doEnemyAtk = false;
 
 
 void setup() {
@@ -49,12 +57,17 @@ void setup() {
   dragon = new Dragon();
   bone = new Spells();
   ice = new Spells();
+  fireball = new EnemyAttacks(#FA7E1E);
   hydra = new Hydra();
   chihuahua = new Chihuahua();
+  armand = new Cat(); 
 }
 
 
 void draw() {
+  
+  println("x" + chihuahua.position.x);
+  println("y" + chihuahua.position.y);
 
   //updates playerHP bar location with the player position
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
@@ -82,6 +95,15 @@ void draw() {
     dragon.checkBone();
     dragonHP.display();
     dragon.kill();
+ //dragon attacks after player attacks dragon   
+    if(doEnemyAtk){ 
+      dragonAtk = true; 
+      fireball.displayFireball(); 
+      fireball.moveFireball();
+      if(enemyAtkTime>=timeLength){ 
+        
+      }
+    }
   }
   //hydra stuff
   if (hydraBattle) {
@@ -99,6 +121,11 @@ void draw() {
     chihuahuaHP.display(); 
     chihuahua.checkWater(); 
     chihuahua.checkIce();
+  }
+  
+  if(chihuahua.position.x >440){
+    armand.display(); 
+    armand.move(); 
   }
 
 
@@ -118,8 +145,10 @@ void draw() {
         if (doDamage) {
           dragonHPCount = dragonHPCount - 40;
           doDamage = false;
+          doEnemyAtk = true; 
         } else {
           println("no damage done");
+          doEnemyAtk = true; 
         }
       }
       if (hydraBattle) {
@@ -219,6 +248,11 @@ void draw() {
         }
       }
     }
+  }
+  
+  if(gameOver && win){ 
+    fill(0,60);
+    square(0,0,width);
   }
 }
 
