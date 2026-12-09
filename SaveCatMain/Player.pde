@@ -4,6 +4,7 @@ boolean takingDamage = false;
 class Player {
   PImage playerStand;
   PImage playerAtk;
+  PImage playerDmg;
   PImage[] playerRun = new PImage[2];
   int playerFrame = 0;
 
@@ -14,6 +15,7 @@ class Player {
     playerRun[0] = loadImage("Player-run1.png");
     playerRun[1] = loadImage("Player-run2.png");
     playerAtk = loadImage("Player-Atk.png");
+    playerDmg = loadImage("Player-dmg.png");
   }
 
   void display() {
@@ -37,7 +39,13 @@ class Player {
           playerFrame = (playerFrame + 1) % playerRun.length;
         }
         image(playerRun[playerFrame], position.x, position.y, 75, 75);
-      } else {
+      } else if(takingDamage){
+        image(playerDmg,position.x,position.y,75,75);
+        dmgTime++;
+        if(dmgTime>=timeLength){ 
+          takingDamage = false; 
+        }
+      }else{
         image(playerStand, position.x, position.y, 75, 75);
       }
     }

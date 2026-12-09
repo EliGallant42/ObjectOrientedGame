@@ -30,6 +30,7 @@ int waterTime = 0;
 int boneTime = 0;
 int iceTime = 0;
 int atkTime = 0;
+int dmgTime = 0;
 int enemyAtkTime = 0;
 
 int playerHPCount = 100;
@@ -109,6 +110,7 @@ void draw() {
       
       if (doDamage) {
         playerHPCount = playerHPCount - 30;
+        takingDamage = true;
         doDamage = false;
         dragonAtk = false;
         doEnemyAtk = false;
