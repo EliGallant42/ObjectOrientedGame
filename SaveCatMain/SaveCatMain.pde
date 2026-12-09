@@ -338,6 +338,8 @@ void draw() {
         }
       }
     }
+    
+    
   }
 
 
@@ -382,4 +384,6 @@ void mousePressed() {
   if (mouseX < 290 && mouseX > 240 && mouseY< 70 && mouseY  > 20 && doIce == false && doBone == false && doWater == false) {
     doIce = true;
   }
+  
+  
 }
