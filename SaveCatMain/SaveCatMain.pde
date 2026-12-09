@@ -1,5 +1,5 @@
 //"image".pixels source: you in class!
-
+boolean printGameOver = false;
 boolean gameOver = false;
 boolean win;
 boolean lose;
@@ -91,6 +91,7 @@ void draw() {
   player.display();
   playerHP.display();
   player.enemyDefeated();
+  player.die();
 
   //dragon stuff
   if (dragonBattle) {
@@ -114,21 +115,20 @@ void draw() {
           playerHPCount = playerHPCount - enemyDmgAmt;
           doDamage = false;
           takingDamage = true;
-          
         } else {
           println("no damage done to player");
           dragonAtk = false;
         }
         dragonAtk = false;
-          doEnemyAtk = false;
-           enemyAtkTime = 0;
-           
-          fireball.firePos.x =dragon.position.x;
-          fireball.firePos.y = dragon.position.y;
-          fireball.velocity.x = -6;
-          fireball.velocity.y = -4;
-          fireball.gravity.x = 0;
-          fireball.gravity.y = 0.2;
+        doEnemyAtk = false;
+        enemyAtkTime = 0;
+
+        fireball.firePos.x =dragon.position.x;
+        fireball.firePos.y = dragon.position.y;
+        fireball.velocity.x = -6;
+        fireball.velocity.y = -4;
+        fireball.gravity.x = 0;
+        fireball.gravity.y = 0.2;
       }
     }
   }
@@ -157,9 +157,9 @@ void draw() {
           println("no damage done to player");
           hydraAtk = false;
         }
-         hydraAtk = false;
-          doEnemyAtk = false;
-          enemyAtkTime = 0;
+        hydraAtk = false;
+        doEnemyAtk = false;
+        enemyAtkTime = 0;
       }
     }
   }
@@ -338,21 +338,73 @@ void draw() {
         }
       }
     }
-    
-    
   }
 
 
+    if (beginGame) {
+      playerHPCount = 100;
+      gameOver = false;
+      dragonHPCount = 100;
+      hydraHPCount = 100;
+      chihuahuaHPCount = 100;
+      win = false;
+      lose = false;
+      printGameOver = false;
 
-  if (gameOver) {
-    fill(0, 60);
-    square(0, 0, width);
-  }
+      timePassed = 0;
+      timeLength = 65;
+      enemyTimeLength = 100;
+      enemyDmgAmt = 20;
+
+      boneTime = 0;
+      iceTime = 0;
+      dmgTime = 0;
+      enemyAtkTime = 0;
+
+
+
+      doWater = false;
+      doIce = false;
+      doBone = false;
+      dragonBattle = true;
+      hydraBattle = false;
+      chihuahuaBattle = false;
+      doDamage = false;
+
+      dragonAtk = false;
+      hydraAtk = false;
+      chihuahuaAtk = false;
+      doEnemyAtk = false;
+
+      beginGame = false;
+      chihuahua.position.x = 350;
+      chihuahua.position.y = 325;
+      armand.position.x = 500; 
+      armand.position.x = 340; 
+      player.position.x = 30; 
+      player.position.y = 275; 
+      
+    }
+
+    if (gameOver) {
+      fill(0, 60);
+      square(0, 0, width);
+      if(!printGameOver){ 
+      println("press 'space' to play again!");
+      printGameOver = true;
+      }
+    }
 }
 
 void keyPressed() {
-  if (key == 'd') {
+  if (key == 'd' ) {
     isWalking = true;
+  }
+
+  if ( gameOver && key ==' ') {
+    gameOver = false;
+    beginGame = true;
+    println("game reestarting...");
   }
 }
 
@@ -384,6 +436,9 @@ void mousePressed() {
   if (mouseX < 290 && mouseX > 240 && mouseY< 70 && mouseY  > 20 && doIce == false && doBone == false && doWater == false) {
     doIce = true;
   }
-  
-  
+
+  if (gameOver && mouseX< 225 && mouseX >175 && mouseY >200 && mouseY < 250) {
+    gameOver = false;
+    beginGame = true;
+  }
 }

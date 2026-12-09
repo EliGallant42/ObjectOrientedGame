@@ -77,7 +77,7 @@ class Player {
   }
 
   void die() {
-    if (playerHP.position.x <= 0) {
+    if (!gameOver && playerHPCount <= 0) {
       gameOver = true;
       lose = true;
     }
