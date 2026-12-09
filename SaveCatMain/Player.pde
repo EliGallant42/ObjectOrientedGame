@@ -60,7 +60,7 @@ class Player {
   void enemyDefeated(){ 
     if(dragonBattle == false && position.x >= width + 30 && hydraHPCount > 0){ 
       hydraBattle = true;
-    } else if (hydraHPCount < 0 && position.x >= width + 30 && hydraHPCount > 0){ 
+    } else if (hydraHPCount <= 0 && position.x >= width + 30 && chihuahuaHPCount > 0){ 
       chihuahuaBattle = true;
     }
   }

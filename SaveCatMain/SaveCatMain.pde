@@ -16,6 +16,7 @@ Spells water;
 Spells bone;
 Spells ice;
 EnemyAttacks fireball;
+EnemyAttacks waterRay;
 
 Dragon dragon;
 Hydra hydra;
@@ -42,8 +43,8 @@ int chihuahuaHPCount = 100;
 boolean doWater = false;
 boolean doIce = false;
 boolean doBone = false;
-boolean dragonBattle = true;
-boolean hydraBattle = false;
+boolean dragonBattle = false;
+boolean hydraBattle = true;
 boolean chihuahuaBattle = false;
 boolean doDamage = false;
 
@@ -61,6 +62,7 @@ void setup() {
   bone = new Spells();
   ice = new Spells();
   fireball = new EnemyAttacks(#FA7E1E);
+  waterRay = new EnemyAttacks(#1EB6FA);
   hydra = new Hydra();
   chihuahua = new Chihuahua();
   armand = new Cat();
@@ -135,6 +137,29 @@ void draw() {
     hydra.checkBone();
     hydraHP.display();
     hydra.kill();
+    
+     if (doEnemyAtk) {
+      waterRay.displayRay(); 
+      waterRay.fiftyfifty();
+      hydraAtk = true;
+      enemyAtkTime ++;
+takingDamage = true;
+      if (enemyAtkTime>=enemyTimeLength) {
+
+
+        if (doDamage) {
+          playerHPCount = playerHPCount - enemyDmgAmt;
+          doDamage = false;
+          hydraAtk = false;
+          doEnemyAtk = false;
+          enemyAtkTime = 0;
+
+        } else {
+          println("no damage done to player");
+          hydraAtk = false;
+        }
+      }
+    }
   }
 
   //chihuahua stuff
