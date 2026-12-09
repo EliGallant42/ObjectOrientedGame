@@ -44,9 +44,9 @@ int chihuahuaHPCount = 100;
 boolean doWater = false;
 boolean doIce = false;
 boolean doBone = false;
-boolean dragonBattle = false;
+boolean dragonBattle = true;
 boolean hydraBattle = false;
-boolean chihuahuaBattle = true;
+boolean chihuahuaBattle = false;
 boolean doDamage = false;
 
 boolean dragonAtk = false;
@@ -62,16 +62,17 @@ void setup() {
   dragon = new Dragon();
   bone = new Spells();
   ice = new Spells();
-  fireball = new EnemyAttacks(#FA7E1E);
-  waterRay = new EnemyAttacks(#1EB6FA);
-  cuteness = new EnemyAttacks(#FF62EA);
   hydra = new Hydra();
   chihuahua = new Chihuahua();
   armand = new Cat();
+  fireball = new EnemyAttacks(#FA7E1E);
+  waterRay = new EnemyAttacks(#1EB6FA);
+  cuteness = new EnemyAttacks(#FF62EA);
 }
 
 
 void draw() {
+
 
   //updates playerHP bar location with the player position
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
@@ -103,31 +104,31 @@ void draw() {
     if (doEnemyAtk) {
       fireball.displayFireball();
       fireball.moveFireball();
-      fireball.fiftyfifty();
       dragonAtk = true;
       enemyAtkTime ++;
 
       if (enemyAtkTime>=enemyTimeLength) {
-
+        fireball.fiftyfifty();
 
         if (doDamage) {
           playerHPCount = playerHPCount - enemyDmgAmt;
           doDamage = false;
-          dragonAtk = false;
-          doEnemyAtk = false;
-          enemyAtkTime = 0;
           takingDamage = true;
-
+          
+        } else {
+          println("no damage done to player");
+          dragonAtk = false;
+        }
+        dragonAtk = false;
+          doEnemyAtk = false;
+           enemyAtkTime = 0;
+           
           fireball.firePos.x =dragon.position.x;
           fireball.firePos.y = dragon.position.y;
           fireball.velocity.x = -6;
           fireball.velocity.y = -4;
           fireball.gravity.x = 0;
           fireball.gravity.y = 0.2;
-        } else {
-          println("no damage done to player");
-          dragonAtk = false;
-        }
       }
     }
   }
@@ -142,24 +143,23 @@ void draw() {
 
     if (doEnemyAtk) {
       waterRay.displayRay();
-      waterRay.fiftyfifty();
       hydraAtk = true;
       enemyAtkTime ++;
       takingDamage = true;
 
       if (enemyAtkTime>=enemyTimeLength) {
-
+        waterRay.fiftyfifty();
 
         if (doDamage) {
           playerHPCount = playerHPCount - enemyDmgAmt;
           doDamage = false;
-          hydraAtk = false;
-          doEnemyAtk = false;
-          enemyAtkTime = 0;
         } else {
           println("no damage done to player");
           hydraAtk = false;
         }
+         hydraAtk = false;
+          doEnemyAtk = false;
+          enemyAtkTime = 0;
       }
     }
   }
@@ -173,12 +173,11 @@ void draw() {
 
     if (doEnemyAtk) {
       cuteness.displayHeart();
-      cuteness.moveHeart(); 
-      cuteness.fiftyfifty();
+      cuteness.moveHeart();
       chihuahuaAtk = true;
       enemyAtkTime ++;
       if (enemyAtkTime>=70) {
-
+        cuteness.fiftyfifty();
 
         if (doDamage) {
           playerHPCount = playerHPCount - enemyDmgAmt;
@@ -289,6 +288,7 @@ void draw() {
     }
     if (chihuahuaBattle) {
       chihuahua.run();
+      doEnemyAtk = false;
     }
   }
 

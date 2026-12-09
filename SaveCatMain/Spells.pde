@@ -80,7 +80,7 @@ class Spells {
   }
 
   void drawIce() {
-    
+    noStroke(); 
     fill(#AFE7F5);
     quad(100, 310-25, endOfIce.x, 290-25, endOfIce.y, 340-25, 100, 320-25);
   }

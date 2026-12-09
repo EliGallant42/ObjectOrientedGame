@@ -9,7 +9,8 @@ class EnemyAttacks{
   float freq =  0.02;
   
   color colour;
-  int random = 60;
+  float random = 0.5;
+  float roll;
   
   EnemyAttacks(color tempC){ 
     colour = tempC;
@@ -26,8 +27,12 @@ class EnemyAttacks{
   }
  
   void fiftyfifty(){ 
-    if(random(100) < random){ 
+    roll  = random(0,1);
+    println(roll);
+    if(roll >= random){ 
       doDamage = true;
+    } else{ 
+      doDamage = false;
     }
   }
   
