@@ -1,6 +1,6 @@
 class Dragon {
   color temp = #74D174;
-  PVector position = new PVector(150, 120);
+  PVector position = new PVector(150, 150);
 
   boolean deadState = false;
   boolean ouchie = false;

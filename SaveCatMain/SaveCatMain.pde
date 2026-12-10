@@ -3,7 +3,9 @@
 //hydraCave: https://pin.it/jx0Bsebab - uploader profile: https://pin.it/2ThMtOZAg
 //dogForest: https://pin.it/6UJ66rsfX - uploaded from steam overlay library
 
-
+PImage forest; 
+PImage caveD;
+PImage caveH;
 
 boolean printGameOver = false;
 boolean gameOver = false;
@@ -50,10 +52,14 @@ int chihuahuaHPCount = 100;
 boolean doWater = false;
 boolean doIce = false;
 boolean doBone = false;
-boolean dragonBattle = false;
-boolean hydraBattle = true;
+boolean dragonBattle = true;
+boolean hydraBattle = false;
 boolean chihuahuaBattle = false;
 boolean doDamage = false;
+
+boolean dragonStage = true; 
+boolean hydraStage = false;
+boolean chihuahuaStage = false;
 
 boolean dragonAtk = false;
 boolean hydraAtk = false;
@@ -74,6 +80,10 @@ void setup() {
   fireball = new EnemyAttacks(#FA7E1E);
   waterRay = new EnemyAttacks(#1EB6FA);
   cuteness = new EnemyAttacks(#FF62EA);
+  
+  forest = loadImage("dogForest.jpeg");
+  caveD = loadImage("dragonCave.jpeg");
+  caveH = loadImage("hydraCave.jpeg"); 
 }
 
 
@@ -87,6 +97,16 @@ void draw() {
   hydraHP = new HP(hydra.position.x, hydra.position.y, hydraHPCount);
   chihuahuaHP = new HP(chihuahua.position.x - 50, chihuahua.position.y- 10, chihuahuaHPCount);
   background(255);
+  
+  if(dragonStage){ 
+    image(caveD,0,-10);
+  } else if (hydraStage){
+    image(caveH,-100,0);
+  }else if (chihuahuaStage){ 
+    image(forest,0,0);
+  }
+  
+  
   noFill();
   strokeWeight(1);
   stroke(#91959B);
@@ -156,7 +176,7 @@ void draw() {
       hydraAtk = true;
       enemyAtkTime ++;
 
-      if (enemyAtkTime>=enemyTimeLength) {
+      if (enemyAtkTime>=enemyTimeLength-60) {
         waterRay.fiftyfifty();
         takingDamage = true;
 

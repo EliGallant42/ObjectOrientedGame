@@ -9,7 +9,7 @@ class Player {
   PImage[] playerRun = new PImage[2];
   int playerFrame = 0;
 
-  PVector position = new PVector(30, 275);
+  PVector position = new PVector(30, 310);
 
   Player() {
     playerStand = loadImage("Player-stand.png");
@@ -70,9 +70,13 @@ class Player {
     if (dragonBattle == false && position.x >= width + 30 && hydraHPCount > 0) {
       hydraBattle = true;
       doEnemyAtk = false;
+      dragonStage = false;
+      hydraStage = true;
     } else if (hydraHPCount <= 0 && position.x >= width + 30 && chihuahuaHPCount > 0) {
       chihuahuaBattle = true;
       doEnemyAtk = false;
+      hydraStage = false; 
+      chihuahuaStage = true; 
     }
   }
 
