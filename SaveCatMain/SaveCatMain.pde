@@ -1,3 +1,9 @@
+//background Images sourced from pinterest: 
+//dragonCave: https://pin.it/2TpSTFgM4 - from unity asset store
+//hydraCave: https://pin.it/jx0Bsebab - uploader profile: https://pin.it/2ThMtOZAg
+//dogForest: https://pin.it/6UJ66rsfX - uploaded from steam overlay library
+
+
 
 boolean printGameOver = false;
 boolean gameOver = false;
@@ -45,8 +51,8 @@ boolean doWater = false;
 boolean doIce = false;
 boolean doBone = false;
 boolean dragonBattle = false;
-boolean hydraBattle = false;
-boolean chihuahuaBattle = true;
+boolean hydraBattle = true;
+boolean chihuahuaBattle = false;
 boolean doDamage = false;
 
 boolean dragonAtk = false;
@@ -72,11 +78,12 @@ void setup() {
 
 
 void draw() {
+  
 
 
   //updates playerHP bar location with the player position
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
-  dragonHP = new HP(dragon.position.x-50, dragon.position.y, dragonHPCount);
+  dragonHP = new HP(dragon.position.x+100, dragon.position.y+50, dragonHPCount);
   hydraHP = new HP(hydra.position.x, hydra.position.y, hydraHPCount);
   chihuahuaHP = new HP(chihuahua.position.x - 50, chihuahua.position.y- 10, chihuahuaHPCount);
   background(255);
@@ -111,7 +118,7 @@ void draw() {
       dragonAtk = true;
       enemyAtkTime ++;
 
-      if (enemyAtkTime>=enemyTimeLength) {
+      if (enemyAtkTime>=enemyTimeLength-50) {
         fireball.fiftyfifty();
 
         if (doDamage) {
@@ -127,8 +134,8 @@ void draw() {
         enemyAtkTime = 0;
 
         fireball.firePos.x =dragon.position.x;
-        fireball.firePos.y = dragon.position.y;
-        fireball.velocity.x = -6;
+        fireball.firePos.y = dragon.position.y+100;
+        fireball.velocity.x = -2;
         fireball.velocity.y = -4;
         fireball.gravity.x = 0;
         fireball.gravity.y = 0.2;
@@ -148,10 +155,10 @@ void draw() {
       waterRay.displayRay();
       hydraAtk = true;
       enemyAtkTime ++;
-      takingDamage = true;
 
       if (enemyAtkTime>=enemyTimeLength) {
         waterRay.fiftyfifty();
+        takingDamage = true;
 
         if (doDamage) {
           playerHPCount = playerHPCount - enemyDmgAmt;

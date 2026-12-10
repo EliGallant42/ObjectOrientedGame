@@ -1,7 +1,7 @@
 class EnemyAttacks{ 
-  PVector firePos = new PVector(dragon.position.x, dragon.position.y); 
+  PVector firePos = new PVector(dragon.position.x, dragon.position.y+100); 
   PVector heartPos = new PVector(350,325); 
-  PVector velocity = new PVector(-6,-4); 
+  PVector velocity = new PVector(-2,-4); 
   PVector gravity = new PVector(0,0.2);
   //heart stuff
   float speed = -4; 

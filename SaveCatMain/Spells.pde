@@ -115,6 +115,7 @@ class Spells {
   }
   
   void spellStats(){ 
+    image(bone,183,20);
     if(mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20){
       image(waterData, 100,75,200,100);
     } else if( mouseX <230 && mouseX > 180 && mouseY<70 && mouseY>20){ 
@@ -123,4 +124,5 @@ class Spells {
       image(iceData, 100,75,200,100);
     }
   }
+  
 }
