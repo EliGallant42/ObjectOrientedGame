@@ -71,6 +71,7 @@ boolean doEnemyAtk = false;
 
 
 void setup() {
+  //size and initialize
   size(400, 400);
   player = new Player();
   water = new Spells();
@@ -90,8 +91,8 @@ void setup() {
 
   winner = loadImage("win.png");
   youLose = loadImage("lose.png");
-
-  println("oh no! My cat Armand has been kidnapped!!");
+  //tells the player what the goal is
+  println("oh no! My cat Armand has been kidnapped!! ('d' to go forward)");
 }
 
 
@@ -105,7 +106,7 @@ void draw() {
   hydraHP = new HP(hydra.position.x+75, hydra.position.y+20, hydraHPCount);
   chihuahuaHP = new HP(chihuahua.position.x - 50, chihuahua.position.y- 10, chihuahuaHPCount);
   background(255);
-
+  //change the background for each battle
   if (dragonStage) {
     image(caveD, 0, -10);
   } else if (hydraStage) {
@@ -133,7 +134,7 @@ void draw() {
   player.enemyDefeated();
   player.die();
 
-  //dragon stuff
+  //dragon stuff. Controlling the dragon display, behaviour, and attacks.
   if (dragonBattle) {
     dragon.display();
     dragon.checkWater();
@@ -172,7 +173,7 @@ void draw() {
       }
     }
   }
-  //hydra stuff
+  //hydra stuff... same as the dragon but for the hydra
   if (hydraBattle) {
     hydra.display();
     hydra.checkWater();
@@ -203,6 +204,7 @@ void draw() {
     }
   }
 
+  // same stuff but for the chihuahua!!
   //chihuahua stuff
   if (chihuahuaBattle) {
     chihuahua.display();
@@ -244,7 +246,7 @@ void draw() {
   }
 
 
-
+//each probability control for the spell depending which battle the player is in ALL PLAYER SPELLS BELOW: 
   //water spell
   if (doWater == true) {
     water.makeWater();
@@ -379,7 +381,7 @@ void draw() {
     }
   }
 
-
+//replayability: When space is pressed after the game is over, reset all booleans and starting positions 
   if (beginGame) {
     playerHPCount = 100;
     gameOver = false;
@@ -422,17 +424,18 @@ void draw() {
     armand.position.x = 340;
     player.position.x = 30;
     player.position.y = 310;
-    
+
     dragon.deadState = false;
     hydra.deadState = false;
 
     dragonStage = true;
     hydraStage = false;
     chihuahuaStage = false;
-
-      println("oh no! My cat Armand has been kidnapped!!");
+//restate the objective
+    println("oh no! My cat Armand has been kidnapped!!");
   }
-
+  
+//show the win/lose image
   if (gameOver) {
     fill(0, 60);
     square(0, 0, width);
@@ -441,15 +444,11 @@ void draw() {
     } else if (lose) {
       image(youLose, 50, 150);
     }
-    if (!printGameOver) {
-      println("press 'space' to play again!");
-      printGameOver = true;
-    }
   }
 }
-
+//player movement with keypressed and released
 void keyPressed() {
-  if (key == 'd' ) {
+  if (key == 'd' || key == 'D') {
     isWalking = true;
   }
 
@@ -461,13 +460,14 @@ void keyPressed() {
 }
 
 void keyReleased() {
-  if (key== 'd') {
+  if (key== 'd' || key == 'D') {
     isWalking = false;
   }
 }
 
 void mousePressed() {
 
+  //clicking the abilities to activate them
   if (!isAttacking) {
     isAttacking = true;
   }
@@ -487,10 +487,5 @@ void mousePressed() {
 
   if (mouseX < 290 && mouseX > 240 && mouseY< 70 && mouseY  > 20 && doIce == false && doBone == false && doWater == false) {
     doIce = true;
-  }
-
-  if (gameOver && mouseX< 225 && mouseX >175 && mouseY >200 && mouseY < 250) {
-    gameOver = false;
-    beginGame = true;
   }
 }

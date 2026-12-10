@@ -21,6 +21,7 @@ class Dragon {
     ouch = loadImage("DragonOuch.png");
   }
 
+//show the dragon... attack, take damage, die... 
   void display() {
     if (deadState) {
       image(dead, position.x, position.y);
@@ -37,7 +38,7 @@ class Dragon {
     }
   }
 
-
+//check for collision with player attacks 
   void checkWater() {
     temp =#74D174;
     for (int i =0; i<water.water.size(); i++) {
@@ -72,6 +73,7 @@ class Dragon {
     }
   }
 
+//what happens when the dragon dies 
   void kill() {
     if (dragonHPCount <= 0) {
       // do dragon dying animation

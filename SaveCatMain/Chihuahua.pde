@@ -19,6 +19,7 @@ class Chihuahua {
     dogWalk[1] = loadImage("chihuahuaRun2.png");
   }
 
+//display the dog image... atacking, running, (not) taking damage
   void display() {
     if (ouchie) {
       image(strong, position.x, position.y);
@@ -33,6 +34,7 @@ class Chihuahua {
     }
   }
 
+//check for collision with the following attacks for "taking damage" animation
   void checkWater() {
     temp =#74D174;
     for (int i =0; i<water.water.size(); i++) {
@@ -56,6 +58,7 @@ class Chihuahua {
     }
   }
 
+//make the dog chase the bone
   void run() {
    
       position.x += 3;

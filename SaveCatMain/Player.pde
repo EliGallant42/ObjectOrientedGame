@@ -20,6 +20,7 @@ class Player {
     playerDead = loadImage("player-dead.png");
   }
   
+//more comments on this because its the first swapping image thing that I did and i kept losing track of what I was doing lol. For the other creatures i mostly copied this template. 
 //draw the player!
   void display() {
     //check if the player is dead first
@@ -66,6 +67,7 @@ class Player {
     }
   }
 
+//when the player defeats an enemy and moves off the screen, switch the battle they are in so the next enemy appears/win lose screen
   void enemyDefeated() {
     if (dragonBattle == false && position.x >= width + 30 && hydraHPCount > 0) {
       hydraBattle = true;
@@ -80,6 +82,7 @@ class Player {
     }
   }
 
+//if the player dies
   void die() {
     if (!gameOver && playerHPCount <= 0) {
       gameOver = true;

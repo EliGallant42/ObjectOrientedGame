@@ -21,6 +21,7 @@ class Hydra {
     ouch = loadImage("HydraOuch.png");
   }
 
+//same thing as the dragon... attacks, taking damage... 
   void display() {
     if (deadState) {
       image(dead, position.x, position.y);
@@ -37,6 +38,7 @@ class Hydra {
     }
   }
 
+//same checking for collision with player attacks 
   void checkWater() {
     temp =#74D174;
     for (int i =0; i<water.water.size(); i++) {
@@ -71,6 +73,7 @@ class Hydra {
     }
   }
 
+//what happens if the hydra runs out of hp 
   void kill() {
     if (hydraHPCount <= 0) {
       deadState = true;

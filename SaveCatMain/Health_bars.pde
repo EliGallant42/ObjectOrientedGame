@@ -7,7 +7,8 @@ class HP{
     position.y = tempY;
     HPleft = x;
   }
-  
+ 
+  //show an hp bar above the heads of each enemy and the player. variable for changing the bar's length with the amount of remaining hp 
   void display(){ 
     strokeWeight(1);
     stroke(255,100,100);

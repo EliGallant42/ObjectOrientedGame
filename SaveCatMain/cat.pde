@@ -12,6 +12,7 @@ class Cat{
     catWalk[1] = loadImage("catWalk2.png"); 
   } 
   
+  //display the cat after the chihuahua (except that it doesnt look like a chihuahua) is defeated. 
   void display(){ 
     if(catWalking){ 
       if (frameCount % 15 == 0) {
@@ -23,6 +24,7 @@ class Cat{
     }
   }
   
+  //show the cat slowly walking in 
   void move(){
     if(chihuahua.position.x >440){ 
       position.x-=1;

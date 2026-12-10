@@ -25,11 +25,13 @@ class EnemyAttacks{
     image(fireball,firePos.x, firePos.y); 
   }
   
+  //used acceleration(gravity) with velocity for this. worked much better than in the last assignment. Also used the same for the bone flying 
   void moveFireball(){ 
     firePos.add(velocity); 
     velocity.add(gravity);
   }
  
+ //function for generating a new roll each time the enemy attacks. Same as the player probability but each one has the same chance of hitting the player.
   void fiftyfifty(){ 
     roll  = random(0,1);
     if(roll >= random){ 
@@ -51,11 +53,16 @@ class EnemyAttacks{
     fill(colour);
     image(heart, heartPos.x,heartPos.y); 
   }
-  
+
+  //tried out using sin to create a floating effect. 
+  //my naming definityly took inspiration from that sound video from the slides last week. Super cool how music is math. 
+  //I looked at the processing references page but did not copy the code. (I can't remember if this code is even on there now... ) 
+  //I wanted the heart to do that cool pixel explosion thing you showed in class but I couldnt figure it out :( 
+  //Next time for sure if they have that in unity!
   void moveHeart(){ 
     heartPos.x += speed; 
     if(heartPos.x >= player.position.x + 20){ 
-      //image.pixels
+ 
     }
     
     heartPos.y = heartPos.y + sin(heartPos.x * freq) * amp; 

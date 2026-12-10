@@ -31,6 +31,7 @@ class Spells {
     iceData = loadImage("ice-ray.png");
   }
 
+//arraylist for the water droplets. 
   void makeWater() {
     if (doWater == true) {
       PVector waterPos = new PVector(random(300, width), random(10, 50));
@@ -69,7 +70,7 @@ class Spells {
     bonepos.add(velocity);
     velocity.add(accel);
   }
-
+//tried out the push and pop matrix thing for a spinning while flying animation on the bone. 
   void drawBone() {
     noStroke();
     fill(#F0EEDC);
@@ -96,11 +97,10 @@ class Spells {
   void drawIce() {
     noStroke(); 
     fill(#AFE7F5);
-    quad(100, 310+10, endOfIce.x, 290+10, endOfIce.y, 340+10, 100, 320+10);
+    quad(player.position.x+80, 310+10, endOfIce.x, 290+10, endOfIce.y, 340+10, player.position.x+80, 320+10);
   }
   
-  //difficulty
-  
+  // made a different function for each level of difficulty so they could be reusable
   void easy(){ 
     if(random(100) < easyRandom){ 
       doDamage = true;
@@ -119,6 +119,7 @@ class Spells {
     }
   }
   
+  //show all the spell icons and display an image with probability information of a spell working on that enemy 
   void spellStats(){ 
     image(bone,183,20);
     image(rain, 120,20); 
