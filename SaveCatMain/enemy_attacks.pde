@@ -43,7 +43,8 @@ class EnemyAttacks{
   void displayRay(){ 
     stroke(colour);
     strokeWeight(10);
-    line(hydra.position.x,hydra.position.y,player.position.x+40,player.position.y+40);
+    line(hydra.position.x+80,hydra.position.y+100,player.position.x+40,player.position.y+40);
+    takingDamage = true;
   }
   
   void displayHeart(){ 

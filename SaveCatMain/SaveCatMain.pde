@@ -52,8 +52,8 @@ int chihuahuaHPCount = 100;
 boolean doWater = false;
 boolean doIce = false;
 boolean doBone = false;
-boolean dragonBattle = true;
-boolean hydraBattle = false;
+boolean dragonBattle = false;
+boolean hydraBattle = true;
 boolean chihuahuaBattle = false;
 boolean doDamage = false;
 
@@ -94,7 +94,7 @@ void draw() {
   //updates playerHP bar location with the player position
   playerHP = new HP(player.position.x, player.position.y, playerHPCount);
   dragonHP = new HP(dragon.position.x+100, dragon.position.y+50, dragonHPCount);
-  hydraHP = new HP(hydra.position.x, hydra.position.y, hydraHPCount);
+  hydraHP = new HP(hydra.position.x+75, hydra.position.y+20, hydraHPCount);
   chihuahuaHP = new HP(chihuahua.position.x - 50, chihuahua.position.y- 10, chihuahuaHPCount);
   background(255);
   
@@ -178,7 +178,7 @@ void draw() {
 
       if (enemyAtkTime>=enemyTimeLength-60) {
         waterRay.fiftyfifty();
-        takingDamage = true;
+        
 
         if (doDamage) {
           playerHPCount = playerHPCount - enemyDmgAmt;
