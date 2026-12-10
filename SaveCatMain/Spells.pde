@@ -4,6 +4,10 @@ class Spells {
   int hardRandom = 20;
   int impossibleRandom = 1;
   
+  PImage bone; 
+  PImage waterData; 
+  PImage boneData; 
+  PImage iceData; 
   
   ArrayList<PVector> water;
   PVector bonepos = new PVector(player.position.x+10, player.position.y);
@@ -15,6 +19,11 @@ class Spells {
 
   Spells() {
     water = new ArrayList<PVector>();
+    bone = loadImage("bone.png");
+    
+    waterData = loadImage("rainstorm.png");
+    boneData = loadImage("boneAtk.png");
+    iceData = loadImage("ice-ray.png");
   }
 
   void makeWater() {
@@ -70,7 +79,7 @@ class Spells {
       pushMatrix();
       translate(bonepos.x, bonepos.y);
       rotate(angle);
-      ellipse(0, 0, 20, 10);
+      image(bone,-25,-25);
 
       popMatrix();
     } else {
@@ -102,6 +111,16 @@ class Spells {
   void impossible(){ 
     if(random(100) < impossibleRandom){ 
       doDamage = true;
+    }
+  }
+  
+  void spellStats(){ 
+    if(mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20){
+      image(waterData, 100,75,200,100);
+    } else if( mouseX <230 && mouseX > 180 && mouseY<70 && mouseY>20){ 
+      image(boneData, 100,75,200,100);
+    } else if(mouseX < 290 && mouseX > 240 && mouseY< 70 && mouseY>20) {
+      image(iceData, 100,75,200,100);
     }
   }
 }

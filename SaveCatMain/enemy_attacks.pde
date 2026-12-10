@@ -12,13 +12,17 @@ class EnemyAttacks{
   float random = 0.5;
   float roll;
   
+  PImage fireball; 
+  PImage heart; 
   EnemyAttacks(color tempC){ 
     colour = tempC;
+    heart = loadImage("heart.png"); 
+    fireball = loadImage("fireball.png"); 
   }
   
   void displayFireball(){
     fill(colour);
-    circle(firePos.x, firePos.y,20); 
+    image(fireball,firePos.x, firePos.y); 
   }
   
   void moveFireball(){ 
@@ -45,7 +49,7 @@ class EnemyAttacks{
   void displayHeart(){ 
     noStroke(); 
     fill(colour);
-    ellipse(heartPos.x,heartPos.y,30,15); 
+    image(heart, heartPos.x,heartPos.y); 
   }
   
   void moveHeart(){ 

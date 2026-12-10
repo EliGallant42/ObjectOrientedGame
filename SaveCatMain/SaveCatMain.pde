@@ -1,4 +1,4 @@
-//"image".pixels source: you in class!
+
 boolean printGameOver = false;
 boolean gameOver = false;
 boolean win;
@@ -44,9 +44,9 @@ int chihuahuaHPCount = 100;
 boolean doWater = false;
 boolean doIce = false;
 boolean doBone = false;
-boolean dragonBattle = true;
+boolean dragonBattle = false;
 boolean hydraBattle = false;
-boolean chihuahuaBattle = false;
+boolean chihuahuaBattle = true;
 boolean doDamage = false;
 
 boolean dragonAtk = false;
@@ -86,6 +86,9 @@ void draw() {
   square(120, 20, 50);
   square(180, 20, 50);
   square(240, 20, 50);
+  
+  //show stats for spells when hover over them
+  water.spellStats();
 
   //player stuff
   player.display();
@@ -155,7 +158,7 @@ void draw() {
           doDamage = false;
         } else {
           println("no damage done to player");
-          hydraAtk = false;
+          
         }
         hydraAtk = false;
         doEnemyAtk = false;

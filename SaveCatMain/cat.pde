@@ -1,21 +1,36 @@
 class Cat{ 
-  PVector position = new PVector(500, 340); 
+  boolean catWalking;
+  PVector position = new PVector(500, 300); 
+  
+  PImage cat; 
+  PImage[] catWalk = new PImage[2];
+  int catFrame = 0;
   
   Cat(){ 
+    cat = loadImage("catStand.png");
+    catWalk[0] = loadImage("catWalk1.png");
+    catWalk[1] = loadImage("catWalk2.png"); 
   } 
   
   void display(){ 
-    noStroke(); 
-    fill(#56565F);
-    ellipse(position.x, position.y, 40,20); 
+    if(catWalking){ 
+      if (frameCount % 15 == 0) {
+        catFrame = (catFrame + 1) % catWalk.length;
+      }
+      image(catWalk[catFrame], position.x, position.y);
+    } else {
+      image(cat, position.x, position.y);
+    }
   }
   
   void move(){
     if(chihuahua.position.x >440){ 
-      position.x-=1; 
+      position.x-=1;
+      catWalking = true; 
     }
     if(position.x<=player.position.x +120){
       position.x = player.position.x+120;
+      catWalking = false;
       gameOver = true; 
       win = true;
     }
