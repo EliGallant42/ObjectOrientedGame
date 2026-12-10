@@ -1,11 +1,14 @@
-//background Images sourced from pinterest: 
+//background Images sourced from pinterest:
 //dragonCave: https://pin.it/2TpSTFgM4 - from unity asset store
 //hydraCave: https://pin.it/jx0Bsebab - uploader profile: https://pin.it/2ThMtOZAg
 //dogForest: https://pin.it/6UJ66rsfX - uploaded from steam overlay library
 
-PImage forest; 
+PImage forest;
 PImage caveD;
 PImage caveH;
+
+PImage winner;
+PImage youLose;
 
 boolean printGameOver = false;
 boolean gameOver = false;
@@ -52,12 +55,12 @@ int chihuahuaHPCount = 100;
 boolean doWater = false;
 boolean doIce = false;
 boolean doBone = false;
-boolean dragonBattle = false;
-boolean hydraBattle = true;
+boolean dragonBattle = true;
+boolean hydraBattle = false;
 boolean chihuahuaBattle = false;
 boolean doDamage = false;
 
-boolean dragonStage = true; 
+boolean dragonStage = true;
 boolean hydraStage = false;
 boolean chihuahuaStage = false;
 
@@ -80,15 +83,20 @@ void setup() {
   fireball = new EnemyAttacks(#FA7E1E);
   waterRay = new EnemyAttacks(#1EB6FA);
   cuteness = new EnemyAttacks(#FF62EA);
-  
+
   forest = loadImage("dogForest.jpeg");
   caveD = loadImage("dragonCave.jpeg");
-  caveH = loadImage("hydraCave.jpeg"); 
+  caveH = loadImage("hydraCave.jpeg");
+
+  winner = loadImage("win.png");
+  youLose = loadImage("lose.png");
+
+  println("oh no! My cat Armand has been kidnapped!!");
 }
 
 
 void draw() {
-  
+
 
 
   //updates playerHP bar location with the player position
@@ -97,23 +105,25 @@ void draw() {
   hydraHP = new HP(hydra.position.x+75, hydra.position.y+20, hydraHPCount);
   chihuahuaHP = new HP(chihuahua.position.x - 50, chihuahua.position.y- 10, chihuahuaHPCount);
   background(255);
-  
-  if(dragonStage){ 
-    image(caveD,0,-10);
-  } else if (hydraStage){
-    image(caveH,-100,0);
-  }else if (chihuahuaStage){ 
-    image(forest,0,0);
+
+  if (dragonStage) {
+    image(caveD, 0, -10);
+  } else if (hydraStage) {
+    image(caveH, -100, 0);
+  } else if (chihuahuaStage) {
+    image(forest, 0, 40);
   }
-  
-  
+
+
   noFill();
   strokeWeight(1);
   stroke(#91959B);
+  fill(0, 80);
   square(120, 20, 50);
   square(180, 20, 50);
   square(240, 20, 50);
-  
+  noFill();
+
   //show stats for spells when hover over them
   water.spellStats();
 
@@ -132,7 +142,7 @@ void draw() {
     dragonHP.display();
     dragon.kill();
     //dragon attacks after player attacks dragon
-    if (doEnemyAtk) {
+    if (doEnemyAtk && !dragon.deadState) {
       fireball.displayFireball();
       fireball.moveFireball();
       dragonAtk = true;
@@ -171,21 +181,20 @@ void draw() {
     hydraHP.display();
     hydra.kill();
 
-    if (doEnemyAtk) {
+    if (doEnemyAtk && !hydra.deadState) {
       waterRay.displayRay();
       hydraAtk = true;
       enemyAtkTime ++;
 
       if (enemyAtkTime>=enemyTimeLength-60) {
         waterRay.fiftyfifty();
-        
+
 
         if (doDamage) {
           playerHPCount = playerHPCount - enemyDmgAmt;
           doDamage = false;
         } else {
           println("no damage done to player");
-          
         }
         hydraAtk = false;
         doEnemyAtk = false;
@@ -371,59 +380,72 @@ void draw() {
   }
 
 
-    if (beginGame) {
-      playerHPCount = 100;
-      gameOver = false;
-      dragonHPCount = 100;
-      hydraHPCount = 100;
-      chihuahuaHPCount = 100;
-      win = false;
-      lose = false;
-      printGameOver = false;
+  if (beginGame) {
+    playerHPCount = 100;
+    gameOver = false;
+    dragonHPCount = 100;
+    hydraHPCount = 100;
+    chihuahuaHPCount = 100;
+    win = false;
+    lose = false;
+    printGameOver = false;
 
-      timePassed = 0;
-      timeLength = 65;
-      enemyTimeLength = 100;
-      enemyDmgAmt = 20;
+    timePassed = 0;
+    timeLength = 65;
+    enemyTimeLength = 100;
+    enemyDmgAmt = 20;
 
-      boneTime = 0;
-      iceTime = 0;
-      dmgTime = 0;
-      enemyAtkTime = 0;
+    boneTime = 0;
+    iceTime = 0;
+    dmgTime = 0;
+    enemyAtkTime = 0;
 
 
 
-      doWater = false;
-      doIce = false;
-      doBone = false;
-      dragonBattle = true;
-      hydraBattle = false;
-      chihuahuaBattle = false;
-      doDamage = false;
+    doWater = false;
+    doIce = false;
+    doBone = false;
+    dragonBattle = true;
+    hydraBattle = false;
+    chihuahuaBattle = false;
+    doDamage = false;
 
-      dragonAtk = false;
-      hydraAtk = false;
-      chihuahuaAtk = false;
-      doEnemyAtk = false;
+    dragonAtk = false;
+    hydraAtk = false;
+    chihuahuaAtk = false;
+    doEnemyAtk = false;
 
-      beginGame = false;
-      chihuahua.position.x = 350;
-      chihuahua.position.y = 325;
-      armand.position.x = 500; 
-      armand.position.x = 340; 
-      player.position.x = 30; 
-      player.position.y = 275; 
-      
+    beginGame = false;
+    chihuahua.position.x = 280;
+    chihuahua.position.y = 325;
+    armand.position.x = 500;
+    armand.position.x = 340;
+    player.position.x = 30;
+    player.position.y = 310;
+    
+    dragon.deadState = false;
+    hydra.deadState = false;
+
+    dragonStage = true;
+    hydraStage = false;
+    chihuahuaStage = false;
+
+      println("oh no! My cat Armand has been kidnapped!!");
+  }
+
+  if (gameOver) {
+    fill(0, 60);
+    square(0, 0, width);
+    if (win) {
+      image(winner, 50, 150);
+    } else if (lose) {
+      image(youLose, 50, 150);
     }
-
-    if (gameOver) {
-      fill(0, 60);
-      square(0, 0, width);
-      if(!printGameOver){ 
+    if (!printGameOver) {
       println("press 'space' to play again!");
       printGameOver = true;
-      }
     }
+  }
 }
 
 void keyPressed() {

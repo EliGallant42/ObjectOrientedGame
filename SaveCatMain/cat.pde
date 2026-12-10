@@ -1,6 +1,6 @@
 class Cat{ 
   boolean catWalking;
-  PVector position = new PVector(500, 300); 
+  PVector position = new PVector(500, 340); 
   
   PImage cat; 
   PImage[] catWalk = new PImage[2];

@@ -32,7 +32,6 @@ class EnemyAttacks{
  
   void fiftyfifty(){ 
     roll  = random(0,1);
-    println(roll);
     if(roll >= random){ 
       doDamage = true;
     } else{ 

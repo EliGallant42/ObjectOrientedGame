@@ -5,6 +5,9 @@ class Spells {
   int impossibleRandom = 1;
   
   PImage bone; 
+  PImage rain; 
+  PImage ice; 
+  
   PImage waterData; 
   PImage boneData; 
   PImage iceData; 
@@ -20,6 +23,8 @@ class Spells {
   Spells() {
     water = new ArrayList<PVector>();
     bone = loadImage("bone.png");
+    rain = loadImage("Rainy.png"); 
+    ice = loadImage("IceCube.png");
     
     waterData = loadImage("rainstorm.png");
     boneData = loadImage("boneAtk.png");
@@ -116,6 +121,9 @@ class Spells {
   
   void spellStats(){ 
     image(bone,183,20);
+    image(rain, 120,20); 
+    image(ice, 240,20); 
+    
     if(mouseX < 170 && mouseX> 120 && mouseY<70 && mouseY >20){
       image(waterData, 100,75,200,100);
     } else if( mouseX <230 && mouseX > 180 && mouseY<70 && mouseY>20){ 
