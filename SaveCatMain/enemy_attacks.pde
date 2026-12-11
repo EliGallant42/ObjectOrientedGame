@@ -55,8 +55,7 @@ class EnemyAttacks{
   }
 
   //tried out using sin to create a floating effect. 
-  //my naming definityly took inspiration from that sound video from the slides last week. Super cool how music is math. 
-  //I looked at the processing references page but did not copy the code. (I can't remember if this code is even on there now... ) 
+  //my naming definityly took inspiration from that sound video from the slides last week. Super cool how music is math!
   //I wanted the heart to do that cool pixel explosion thing you showed in class but I couldnt figure it out :( 
   //Next time for sure if they have that in unity!
   void moveHeart(){ 
